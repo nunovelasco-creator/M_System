@@ -1,0 +1,86 @@
+name: M_System candidate qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'scripts/**'
+      - 'upstream-sync-state.json'
+      - '.github/workflows/qualify.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '21 6,18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: m-system-qualification
+  cancel-in-progress: false
+jobs:
+  upstream-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          base=$(python3 -c 'import json; print(json.load(open("upstream-sync-state.json"))["commit"])')
+          head=$(git ls-remote https://github.com/hexlay/idrive7-system-monitor.git refs/heads/main | cut -f1)
+          test -n "$head"
+          echo "Recorded $base; upstream $head"
+          test "$head" = "$base" || { echo "::error::New upstream commit $head requires integration and shared runtime review"; exit 1; }
+  original-regression:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['8.9.4','8.16.2','22']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Fetch pinned original and overlay verified local branding
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/hexlay/idrive7-system-monitor.git .upstream
+          git -C .upstream checkout --detach 145ca1f72b1e3e13ea9b2fb33ab3300700378077
+          python3 scripts/prepare_candidate.py .upstream
+      - name: Original regression suite
+        run: |
+          set -euo pipefail
+          cd .upstream
+          git ls-files 'apps/*.js' 'kit/runtime/*.js' 'kit/renderd/js/*.js' 'kit/renderd/prebuilt/*.js' 'kit/tools/oapgen/*.js' 'deploy/*.js' | xargs -n1 node --check
+          node kit/tools/test_diag_options.js
+          node kit/tools/test_sys_monitor.js
+          node kit/tools/test_sys_monitor_layout.js
+          node kit/tools/test_monitor_entry.js
+          node kit/tools/test_zh.js
+          node kit/renderd/test/test_gate_apps.js
+  package:
+    needs: [upstream-check, original-regression]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/hexlay/idrive7-system-monitor.git .upstream
+          git -C .upstream checkout --detach 145ca1f72b1e3e13ea9b2fb33ab3300700378077
+          python3 scripts/prepare_candidate.py .upstream
+          (cd .upstream && python3 kit/tools/test_zh.py && python3 kit/tools/build.py sys_monitor)
+          python3 scripts/verify_package.py .upstream
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m-system-candidate
+          path: qualification/
+          if-no-files-found: error

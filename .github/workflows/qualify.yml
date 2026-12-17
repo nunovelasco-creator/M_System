@@ -84,3 +84,68 @@ jobs:
           name: m-system-candidate
           path: qualification/
           if-no-files-found: error
+
+  publish:
+    needs: [upstream-check, original-regression, package]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: m-system-candidate
+          path: qualification
+      - name: Verify qualified artifact and publish immutable experimental source release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          git diff --quiet "$GITHUB_SHA" origin/main -- . ':!README.md' ':!docs/upstream/**'
+          python3 - <<'PY'
+          import hashlib,json,os,tarfile
+          from pathlib import Path
+          s=json.loads(Path('upstream-sync-state.json').read_text())
+          spec=json.loads(Path('apps/sys_monitor/app.json').read_text())
+          rules=json.loads(Path('mgu-repo.json').read_text())['apps']['requires']
+          e=json.loads(Path('qualification/evidence.json').read_text())
+          v=spec['version']
+          assert v==s['version']==e['version'] and s['commit']==e['upstream']
+          p=Path('qualification')/f'sys_monitor@{v}.tgz'
+          icon=Path('qualification/sys_monitor.png')
+          sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+          assert e['packageSha256']==sha(p) and e['iconSha256']==sha(icon)==s['iconSha256']==sha(Path('apps/sys_monitor/icon.png'))
+          with tarfile.open(p) as t:
+              assert not any('oap-sdk' in n for n in t.getnames())
+              m=json.load(t.extractfile('package/package.json'))
+              assert (m['name'],m['version'])==('sys_monitor',v)
+              assert t.extractfile('package/rhmiData/variantGroups/Common/images/sys_monitor_icon.png').read()==icon.read_bytes()
+          assert rules=={'idrive7-renderd':'2.1.7','mgu-inputgate':'1.0.0'}
+          prefix=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/"
+          entry={'id':'sys_monitor','kind':'app','title':spec['title'],'description':spec['description']+' | Experimental: parked MGU validation pending.','version':v,'mguHmi':spec['mguHmi'],'requires':rules,'uninstallable':True,'artifact':{'name':p.name,'size':p.stat().st_size,'sha256':sha(p),'url':prefix+p.name.replace('@','%40')},'icon':prefix+icon.name,'iconSha256':sha(icon)}
+          Path('qualification/catalog.json').write_text(json.dumps({'schema':2,'components':[entry]},indent=2)+'\n')
+          PY
+          v=$(python3 -c 'import json;print(json.load(open("upstream-sync-state.json"))["version"])')
+          tag="v$v"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" "qualification/sys_monitor@$v.tgz" qualification/sys_monitor.png qualification/evidence.json qualification/catalog.json --target "$GITHUB_SHA" --title "M_System $v experimental" --notes "Original regressions and package integrity passed; central runtime qualification and physical MGU validation pending." --latest=false
+          fi
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          e=json.loads(Path('qualification/catalog.json').read_text())['components'][0]
+          release=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/releases/tags/v'+e['version']]))
+          assets={a['name']:a for a in release['assets']}
+          for name,digest in ((e['artifact']['name'],e['artifact']['sha256']),('sys_monitor.png',e['iconSha256'])):
+              assert assets[name]['digest']=='sha256:'+digest
+          PY
+          if gh release view catalog >/dev/null 2>&1; then
+            gh release upload catalog qualification/catalog.json --clobber
+          else
+            gh release create catalog qualification/catalog.json --target "$GITHUB_SHA" --title "M_System catalog" --latest=false
+          fi

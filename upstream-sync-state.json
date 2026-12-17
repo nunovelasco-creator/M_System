@@ -3,7 +3,7 @@
   "branch": "main",
   "commit": "145ca1f72b1e3e13ea9b2fb33ab3300700378077",
   "upstreamVersion": "1.0.9",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "status": "candidate-not-qualified",
   "localChanges": [
     "title",
@@ -11,5 +11,5 @@
     "version",
     "icon.png"
   ],
-  "iconSha256": "48e3f6819bfde3dbb1f7e73a555ce4edd0cfc3840faf45e4d67c6d6af19b7678"
+  "iconSha256": "98fd7a3e4812e1c637cc38d15a99910aa6d0f62d7d234fa3ddbad791ef6a220e"
 }

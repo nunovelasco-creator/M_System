@@ -1,5 +1,32 @@
 # M_System
 
+<!-- M-DOCS:BEGIN -->
+## Current status
+
+> Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
+
+- **Latest change on main:** [ceff553b](https://github.com/nunovelasco-creator/M_System/commit/ceff553be32888d0e39efd310be8f0239c04e3fb) — 2026-12-17
+- **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_System/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_System/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_System/actions)
+- **Recorded upstream baseline:** [145ca1f7](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077)
+
+### Source versions
+
+| Component | Version | Source |
+|---|---|---|
+| M&#95;System | 1.0.10 | [Manifest](https://github.com/nunovelasco-creator/M_System/blob/main/apps/sys_monitor/app.json) |
+
+### Recent releases
+
+No versioned releases have been published in this repository yet.
+- [See versions actually available in M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status)
+
+### Recent changes
+
+- [ceff553b](https://github.com/nunovelasco-creator/M_System/commit/ceff553be32888d0e39efd310be8f0239c04e3fb) · 2026-12-17 — Integrate pinned System Monitor source, approved M&#95;System branding and gated candidate tests
+- [77d2d1eb](https://github.com/nunovelasco-creator/M_System/commit/77d2d1eb3457a6c5d42f14e9c90cedb3e88c8ee9) · 2026-12-17 — Initial commit
+
+<!-- M-DOCS:END -->
+
 ![M_System icon](apps/sys_monitor/icon.png)
 
 Independent BMW iDrive 7 System Monitor adaptation of [hexlay/idrive7-system-monitor](https://github.com/hexlay/idrive7-system-monitor), pinned to [145ca1f72b1e](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077). Original version 1.0.9; local candidate 1.0.10. Only app name and owner-approved icon are changed; original application logic and installation ID `sys_monitor` are retained.

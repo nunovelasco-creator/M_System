@@ -1,0 +1,57 @@
+name: Exact M_System candidate and Store runtime qualification
+on:
+  push:
+    branches: ['candidate/exact-store-runtime']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['8.9.4','8.16.2','22']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm exact successful candidate build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/runs/50059939419 --jq '.conclusion+" "+.head_sha' | grep -Fx 'success ceff553be32888d0e39efd310be8f0239c04e3fb'
+      - uses: actions/download-artifact@v4
+        with:
+          name: m-system-candidate
+          path: candidate
+          github-token: ${{ github.token }}
+          run-id: 50059939419
+      - name: Verify exact archives and overlay packaged JS on pinned test harness
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/hexlay/idrive7-system-monitor.git .upstream
+          git -C .upstream checkout --detach 145ca1f72b1e3e13ea9b2fb33ab3300700378077
+          python scripts/qualify_exact_store_candidate.py .upstream
+      - name: Original host tests on packaged JS and bundled runtime
+        run: |
+          set -euo pipefail
+          cd .upstream
+          node kit/tools/test_diag_options.js
+          node kit/tools/test_sys_monitor.js
+          node kit/tools/test_sys_monitor_layout.js
+          node kit/tools/test_monitor_entry.js
+          node kit/tools/test_zh.js
+          node kit/renderd/test/test_gate_apps.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-system-evidence-node-${{ matrix.node }}
+          path: exact-system-evidence.json
+          if-no-files-found: error

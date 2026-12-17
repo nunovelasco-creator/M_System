@@ -24,7 +24,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [2572b83c](https://github.com/nunovelasco-creator/M_System/commit/2572b83c371665433e45a089b704f84308752593) — 2026-12-17
+- **Latest change on main:** [3773cc73](https://github.com/nunovelasco-creator/M_System/commit/3773cc73c8678b94c2b154f1c3762ef287fb6fbf) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_System/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_System/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_System/actions)
 - **Recorded upstream baseline:** [145ca1f7](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077)
 
@@ -41,6 +41,7 @@ No versioned releases have been published in this repository yet.
 
 ### Recent changes
 
+- [3773cc73](https://github.com/nunovelasco-creator/M_System/commit/3773cc73c8678b94c2b154f1c3762ef287fb6fbf) · 2026-12-17 — Publish immutable experimental System Monitor release after existing qualification gates
 - [2572b83c](https://github.com/nunovelasco-creator/M_System/commit/2572b83c371665433e45a089b704f84308752593) · 2026-12-17 — Apply approved premium launcher icon &#40;1.0.11&#41;
 - [f6039d8c](https://github.com/nunovelasco-creator/M_System/commit/f6039d8c4ca2d785184fe6faf30aebc4116ca231) · 2026-12-17 — docs: mirror original application documentation
 - [ceff553b](https://github.com/nunovelasco-creator/M_System/commit/ceff553be32888d0e39efd310be8f0239c04e3fb) · 2026-12-17 — Integrate pinned System Monitor source, approved M&#95;System branding and gated candidate tests

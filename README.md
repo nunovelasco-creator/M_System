@@ -1,5 +1,24 @@
 # M_System
 
+<!-- M-UPSTREAM-DOCS:BEGIN -->
+## M_System — adaptation of the original project
+
+**Upstream:** [hexlay/idrive7-system-monitor](https://github.com/hexlay/idrive7-system-monitor) · [recorded candidate baseline 145ca1f72b1e](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077)
+
+**M-specific changes:** Custom name and icon; original layout, logic and functions preserved.
+
+**Installing the M edition:** [M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status). Do not install the original edition with the same ID at the same time.
+
+### Original description and screenshots
+
+> Original screenshots and instructions describe the upstream project; they do not establish identical M layouts or physical validation.
+
+- See the original README for full descriptions, installation instructions and screenshots.
+
+[Full original documentation and instructions](docs/upstream/README.md) · [Original license](docs/upstream/LICENSE.original)
+
+<!-- M-UPSTREAM-DOCS:END -->
+
 <!-- M-DOCS:BEGIN -->
 ## Current status
 

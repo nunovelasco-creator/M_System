@@ -1,3 +1,9 @@
+# Original documentation — M_System
+
+Upstream: [hexlay/idrive7-system-monitor](https://github.com/hexlay/idrive7-system-monitor) · [commit 145ca1f72b1e](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077)
+
+> Copy of the original documentation. Names, instructions and validation statements refer to the original application, not the M edition. Install the M edition using M_STORE. Credits and licenses retained.
+
 # iDrive 7 System Monitor
 
 An activity monitor for BMW iDrive 7 head units (MGU): what uses the head unit's memory and processor. It is installed through the [MGU Store](https://github.com/robertnisipeanu/mgu-store) and runs on the app runtime and GPU renderer from [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps).
@@ -14,7 +20,7 @@ An activity monitor for BMW iDrive 7 head units (MGU): what uses the head unit's
 
 ## System Monitor
 
-![System Monitor](https://raw.githubusercontent.com/hexlay/idrive7-system-monitor/145ca1f72b1e3e13ea9b2fb33ab3300700378077/docs/screenshots/sys_monitor.png)
+![System Monitor](media/145ca1f72b1e/docs/screenshots/sys_monitor.png)
 
 Shows what uses the head unit's memory and processor, like a computer's activity monitor.
 
@@ -25,7 +31,7 @@ Shows what uses the head unit's memory and processor, like a computer's activity
 
 | Processor | Processes |
 | :---: | :---: |
-| ![System Monitor Processor](https://raw.githubusercontent.com/hexlay/idrive7-system-monitor/145ca1f72b1e3e13ea9b2fb33ab3300700378077/docs/screenshots/sys_monitor_processor.png) | ![System Monitor Processes](https://raw.githubusercontent.com/hexlay/idrive7-system-monitor/145ca1f72b1e3e13ea9b2fb33ab3300700378077/docs/screenshots/sys_monitor_processes.png) |
+| ![System Monitor Processor](media/145ca1f72b1e/docs/screenshots/sys_monitor_processor.png) | ![System Monitor Processes](media/145ca1f72b1e/docs/screenshots/sys_monitor_processes.png) |
 
 The screenshots show the sample data it uses in the emulator.
 
@@ -46,6 +52,6 @@ For the platform itself (signals, renderer, controller input, deploying over SSH
 
 Built on [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps) (MIT): the runtime and renderer. The [MGU Store](https://github.com/robertnisipeanu/mgu-store) is by Robert Nisipeanu.
 
-Released under GPL-3.0-or-later ([`LICENSE`](LICENSE)). The MIT notice of idrive7-apps is kept in [`LICENSE.MIT`](LICENSE.MIT) and ships with every app package. `kit/renderd` keeps its own licence files.
+Released under GPL-3.0-or-later ([`LICENSE`](https://github.com/hexlay/idrive7-system-monitor/blob/145ca1f72b1e3e13ea9b2fb33ab3300700378077/LICENSE)). The MIT notice of idrive7-apps is kept in [`LICENSE.MIT`](https://github.com/hexlay/idrive7-system-monitor/blob/145ca1f72b1e3e13ea9b2fb33ab3300700378077/LICENSE.MIT) and ships with every app package. `kit/renderd` keeps its own licence files.
 
 Not affiliated with or endorsed by BMW AG.

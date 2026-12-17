@@ -3,7 +3,7 @@
   "branch": "main",
   "commit": "145ca1f72b1e3e13ea9b2fb33ab3300700378077",
   "upstreamVersion": "1.0.9",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "status": "candidate-not-qualified",
   "localChanges": [
     "title",

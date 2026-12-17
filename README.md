@@ -36,7 +36,8 @@
 
 ### Recent releases
 
-No versioned releases have been published in this repository yet.
+- [v1.0.11](https://github.com/nunovelasco-creator/M_System/releases/tag/v1.0.11) — 2026-12-17
+- [Installation catalog](https://github.com/nunovelasco-creator/M_System/releases/tag/catalog)
 - [See versions actually available in M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status)
 
 ### Recent changes

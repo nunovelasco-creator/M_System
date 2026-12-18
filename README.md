@@ -45,7 +45,7 @@ The live catalog takes precedence over this dated snapshot.
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [0b048c96](https://github.com/nunovelasco-creator/M_System/commit/0b048c96ae56d87e47405ca06e8682fdd96b57f5) — 2026-12-18
+- **Latest change on main:** [d6155fe2](https://github.com/nunovelasco-creator/M_System/commit/d6155fe22a37e76f4a3fe4afdbfe1bc7714b6c9b) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_System/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_System/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_System/actions)
 - **Recorded upstream baseline:** [145ca1f7](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077)
 
@@ -65,6 +65,7 @@ The live catalog takes precedence over this dated snapshot.
 
 ### Recent changes
 
+- [d6155fe2](https://github.com/nunovelasco-creator/M_System/commit/d6155fe22a37e76f4a3fe4afdbfe1bc7714b6c9b) · 2026-12-18 — docs: refresh project status and show approved app artwork
 - [0b048c96](https://github.com/nunovelasco-creator/M_System/commit/0b048c96ae56d87e47405ca06e8682fdd96b57f5) · 2026-12-18 — Add bounded CPU capture for the M&#95;System diagnostic tab
 - [bb90c1e2](https://github.com/nunovelasco-creator/M_System/commit/bb90c1e21be9af48632f40275b2c754ca026ae62) · 2026-12-17 — Qualify approved HD icon as new immutable 1.0.12 package
 - [6808d77c](https://github.com/nunovelasco-creator/M_System/commit/6808d77c76298fec94d8fb8e560fd6fd2b29a262) · 2026-12-17 — Integrate approved M&#95;STORE HD 352px launcher icon
@@ -72,7 +73,6 @@ The live catalog takes precedence over this dated snapshot.
 - [2572b83c](https://github.com/nunovelasco-creator/M_System/commit/2572b83c371665433e45a089b704f84308752593) · 2026-12-17 — Apply approved premium launcher icon &#40;1.0.11&#41;
 - [f6039d8c](https://github.com/nunovelasco-creator/M_System/commit/f6039d8c4ca2d785184fe6faf30aebc4116ca231) · 2026-12-17 — docs: mirror original application documentation
 - [ceff553b](https://github.com/nunovelasco-creator/M_System/commit/ceff553be32888d0e39efd310be8f0239c04e3fb) · 2026-12-17 — Integrate pinned System Monitor source, approved M&#95;System branding and gated candidate tests
-- [77d2d1eb](https://github.com/nunovelasco-creator/M_System/commit/77d2d1eb3457a6c5d42f14e9c90cedb3e88c8ee9) · 2026-12-17 — Initial commit
 
 <!-- M-DOCS:END -->
 

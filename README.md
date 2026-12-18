@@ -1,5 +1,26 @@
 # M_System
 
+<!-- M-PROJECT-UPDATE:BEGIN -->
+<img src="apps/sys_monitor/icon.png" alt="M_System launcher icon" width="144" />
+
+## Latest project update — 2026-12-18
+
+Version 1.0.13 adds bounded CPU capture for the diagnostic CPU Log tab. M_STORE references the original qualified 1.0.13 archive in both tracked channels. The approved icon is retained; the later upstream qualification failure is separate from the already published package.
+
+[Approved HD icon master](https://github.com/nunovelasco-creator/M_STORE/blob/main/branding/hd-352/M_System.png) · [Source history](https://github.com/nunovelasco-creator/M_System/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_System/releases)
+<!-- M-PROJECT-UPDATE:END -->
+
+
+<!-- M-DISTRIBUTION:BEGIN -->
+## M_STORE distribution
+
+**Status checked on 2026-12-18:** **M_System 1.0.13** is present in the central catalog (installation ID `sys_monitor`). Available — physical validation pending. The central package version may differ from the source release; catalog inclusion does not itself establish physical validation.
+
+[Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
+
+The live catalog takes precedence over this dated snapshot.
+<!-- M-DISTRIBUTION:END -->
+
 <!-- M-UPSTREAM-DOCS:BEGIN -->
 ## M_System — adaptation of the original project
 
@@ -55,11 +76,9 @@
 
 <!-- M-DOCS:END -->
 
-![M_System icon](apps/sys_monitor/icon.png)
-
 Independent BMW iDrive 7 System Monitor adaptation of [hexlay/idrive7-system-monitor](https://github.com/hexlay/idrive7-system-monitor), pinned to [145ca1f72b1e](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077). Original version 1.0.9; local candidate 1.0.10. Only app name and owner-approved icon are changed; original application logic and installation ID `sys_monitor` are retained.
 
-**Distribution:** candidate qualification pending. No installable M_System release is claimed. [M_STORE](https://github.com/nunovelasco-creator/M_STORE) is the intended distribution channel.
+**Distribution:** See the current catalog status above; 1.0.13 is the published CPU Log edition. [M_STORE](https://github.com/nunovelasco-creator/M_STORE) is the intended distribution channel.
 
 Read-only CPU, memory, process and temperature monitoring of the head unit. Requires the original renderer and input gate (minimum idrive7-renderd 2.1.7 and mgu-inputgate 1.0.0). Temperature visibility depends on kernel sensor access. No vehicle diagnostics or process control. The original foreground-only behavior is retained.
 

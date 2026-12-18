@@ -24,7 +24,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [bb90c1e2](https://github.com/nunovelasco-creator/M_System/commit/bb90c1e21be9af48632f40275b2c754ca026ae62) — 2026-12-17
+- **Latest change on main:** [0b048c96](https://github.com/nunovelasco-creator/M_System/commit/0b048c96ae56d87e47405ca06e8682fdd96b57f5) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_System/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_System/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_System/actions)
 - **Recorded upstream baseline:** [145ca1f7](https://github.com/hexlay/idrive7-system-monitor/commit/145ca1f72b1e3e13ea9b2fb33ab3300700378077)
 
@@ -32,7 +32,7 @@
 
 | Component | Version | Source |
 |---|---|---|
-| M&#95;System | 1.0.12 | [Manifest](https://github.com/nunovelasco-creator/M_System/blob/main/apps/sys_monitor/app.json) |
+| M&#95;System | 1.0.13 | [Manifest](https://github.com/nunovelasco-creator/M_System/blob/main/apps/sys_monitor/app.json) |
 
 ### Recent releases
 
@@ -43,6 +43,7 @@
 
 ### Recent changes
 
+- [0b048c96](https://github.com/nunovelasco-creator/M_System/commit/0b048c96ae56d87e47405ca06e8682fdd96b57f5) · 2026-12-18 — Add bounded CPU capture for the M&#95;System diagnostic tab
 - [bb90c1e2](https://github.com/nunovelasco-creator/M_System/commit/bb90c1e21be9af48632f40275b2c754ca026ae62) · 2026-12-17 — Qualify approved HD icon as new immutable 1.0.12 package
 - [6808d77c](https://github.com/nunovelasco-creator/M_System/commit/6808d77c76298fec94d8fb8e560fd6fd2b29a262) · 2026-12-17 — Integrate approved M&#95;STORE HD 352px launcher icon
 - [3773cc73](https://github.com/nunovelasco-creator/M_System/commit/3773cc73c8678b94c2b154f1c3762ef287fb6fbf) · 2026-12-17 — Publish immutable experimental System Monitor release after existing qualification gates

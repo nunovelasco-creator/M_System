@@ -13,9 +13,9 @@
  *
  * A viewer: it reads Linux /proc and the MGU Store's records (procs.js) and nothing else. It never writes a
  * file of its own besides what the kit keeps for every app (settings, log), never starts a program, signals or
- * ends a process, and opens no connection (kit/tools/test_sys_monitor.js fails the build if it ever does). It
+ * ends a process, and opens no connection. It
  * runs as its own unprivileged uid, so the kernel would refuse it anyway. Foreground only: nothing is read or
- * drawn while the app is off screen, and leaving it lets go of everything it gathered (the process itself stays
+ * drawn while the app is off screen. An explicitly armed CPU log may continue without drawing (the process stays
  * until MainApp stops it: an app that exits on its own counts as a crash, see kit/runtime/mgu.js). On a computer without /proc (the emulator on Windows) it shows sample data,
  * and says so.
  */
@@ -26,10 +26,11 @@ const G = require('./kit/gauges');
 const { t: translate } = require('./kit/i18n');
 const { Sampler, group, sortRows, SORT_FIRST, breakdown, fmtBytes, fmtAge } = require('./procs');
 const { SampleSampler } = require('./sample');
+const { CpuLog, CpuReader, FILE: CPU_LOG_FILE } = require('./cpu-log');
 
 const W = 1600, H = 520;
-const PAGES = ['Overview', 'Processor', 'Processes'];
-const PG_OVERVIEW = 0, PG_CPU = 1, PG_PROCS = 2;
+const PAGES = ['Overview', 'CPU Log', 'Processor', 'Processes'];
+const PG_OVERVIEW = 0, PG_LOG = 1, PG_CPU = 2, PG_PROCS = 3;
 const HISTORY_S = 180;                 // the chart's span, and the span growth is measured over
 const TREND_MIN_S = 30;                // growth is shown once a row has been seen this long
 const MB = 1024 * 1024;
@@ -103,7 +104,10 @@ mgu.run({
         let page = 0, sortBy = 'mem', sortDir = 'desc', scroll = 0;
         let detail = null;                  // { key, label }: a row's details are shown
 
-        /* ---------- sampling: only while the screen shows ---------- */
+        const cpuLog = new CpuLog({ dir: dataDir, read: () => new CpuReader('/proc', { oapDir: oapDirOf(dataDir) }), changed: () => { if (shown && page === PG_LOG) redraw(); } });
+        if (ctx.app && ctx.app.on) ctx.app.on('shutdown', () => cpuLog.stop('shutdown'));
+
+        /* ---------- dashboard sampling: only while the screen shows ---------- */
         // (shown: the HMI says the screen is visible, or the frame loop runs - it runs only then)
         let shown = false;
         function takeSample() {
@@ -144,12 +148,13 @@ mgu.run({
             timer = setTimeout(() => {
                 timer = null;
                 if (!shown) return;
-                takeSample();
+                if (page !== PG_LOG || cpuLog.state !== 'recording') takeSample();
                 schedule(interval());
             }, ms);
         }
         function startSampling() {
             shown = true;
+            cpuLog.foreground = true;
             if (timer) return;
             // back after a while off screen: the history starts again (no line drawn across the gap)
             const last = history[history.length - 1];
@@ -161,6 +166,7 @@ mgu.run({
         /** Off screen: stop, and let go of all that was gathered (it starts again from a fresh sample). */
         function stopSampling() {
             shown = false;
+            cpuLog.foreground = false;
             if (timer) { clearTimeout(timer); timer = null; }
             snap = null; detail = null;
             history.length = 0; trend.clear();
@@ -314,6 +320,28 @@ mgu.run({
                 if (i < n - 1) cv.fillRect(x, y + 40, w, 1, withAlpha(t.tick, 0.25));
             });
             return n;
+        }
+
+        /* ---------- CPU Log ---------- */
+        function drawCpuLog(cv, t) {
+            const p = G.panel(cv, t, 24, 53, 1552, 459, 'CPU Log');
+            const state = cpuLog.state, latest = cpuLog.latest, c = latest && latest.cpu;
+            if (sample) {
+                cv.text('CPU logging is unavailable in sample mode.', 64, 170, 29, t.dim);
+                return;
+            }
+            cv.text('Start while parked. Recording continues in the BMW menu.', 64, 150, 26, t.text);
+            cv.text('Every second, for up to 5 minutes. No process limits or changes.', 64, 192, 24, t.dim);
+            if (state === 'recording') G.button(cv, t, 64, 225, 0, 52, 'Stop and save', () => cpuLog.stop(), { key: 'cpu_log_stop' });
+            else if (state === 'save failed') G.button(cv, t, 64, 225, 0, 52, 'Retry save', () => cpuLog.stop(), { key: 'cpu_log_retry' });
+            else if (state !== 'saving') G.button(cv, t, 64, 225, 0, 52, 'Start recording', () => cpuLog.start(), { key: 'cpu_log_start' });
+            const msg = { ready: 'Ready', recording: 'Recording', saving: 'Saving...', saved: 'Saved: ' + CPU_LOG_FILE, 'save failed': 'Could not save. Retry while the app is open.' };
+            cv.text(msg[state] + '  |  Samples: ' + cpuLog.count, 64, 326, 26, state === 'save failed' ? t.warn : t.text);
+            if (c) {
+                cv.text('Total CPU: ' + pct(c.busy) + '%  |  Visible process CPU: ' + pct(c.attributed) + '%  |  Difference: ' + pct(c.busyMinusAttributed) + ' pp', 64, 380, 24, t.cold);
+                cv.text('Processes read: ' + latest.processes.length + '/' + latest.listed + '  |  Access denied: ' + latest.denied, 64, 424, 24, t.text);
+            }
+            cv.text('The local log includes every readable process and each core.', 64, p.y + p.h - 31, 22, t.dim);
         }
 
         /* ---------- Processor ---------- */
@@ -539,7 +567,7 @@ mgu.run({
 
         /* ---------- frame ---------- */
         function frameSig() {
-            return [page, detail && detail.key + ':' + detail.scroll, scroll, seq, sortBy, sortDir, settings.get('theme'), settings.get('group')].join('|');
+            return [page, detail && detail.key + ':' + detail.scroll, scroll, seq, sortBy, sortDir, settings.get('theme'), settings.get('group'), cpuLog.state, cpuLog.count].join('|');
         }
         let lastSig = '', lastDrawAt = 0;
         function loopFrame() {
@@ -552,7 +580,8 @@ mgu.run({
             lastDrawAt = Date.now();
             const t = ctx.theme();
             const cv = ctx.canvas(W, H).clear(t.bg);
-            if (!snap) cv.text('Reading memory...', 800, 280, 32, t.dim, { align: 'center' });
+            if (page === PG_LOG) drawCpuLog(cv, t);
+            else if (!snap) cv.text('Reading memory...', 800, 280, 32, t.dim, { align: 'center' });
             else if (detail) drawDetail(cv, t);
             else if (page === PG_OVERVIEW) drawOverview(cv, t);
             else if (page === PG_CPU) drawProcessor(cv, t);

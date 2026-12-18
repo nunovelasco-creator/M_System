@@ -7,8 +7,40 @@ assert subprocess.check_output(['git','-C',str(up),'rev-parse','HEAD'],text=True
 app=root/'apps/sys_monitor'
 original=up/'apps/sys_monitor'
 for src in original.glob('*.js'):
-    assert (app/src.name).read_bytes()==src.read_bytes(), src.name
-assert {p.name for p in app.glob('*.js')}=={p.name for p in original.glob('*.js')}
+    if src.name != 'main.js':
+        assert (app/src.name).read_bytes()==src.read_bytes(), src.name
+assert {p.name for p in app.glob('*.js')}=={p.name for p in original.glob('*.js')} | {'cpu-log.js'}
+# Retain the upstream process-control, network, and file-write guard.
+# Allow only the logger's three app-private, fixed-name persistence operations.
+test=up/'kit/tools/test_sys_monitor.js'
+guard=test.read_text()
+needle="files.forEach((f) => FORBIDDEN.forEach"
+idx=guard.index(needle)
+guard=guard[:idx]+guard[idx:].replace("test(code(f))","test(guardedCode(f))",1)
+guard=guard.replace(needle, '''const guardedCode = (f) => {
+        let s = code(f);
+        if (f === 'cpu-log.js') {
+            assert(s.includes("const FILE = 'cpu-log.jsonl';"));
+            assert(s.includes('const target = path.join(dir, FILE);'));
+            assert(s.includes("const tmp = target + '.' + process.pid + '.' + Date.now() + '.tmp';"));
+            const approved = ["fs.writeFile(tmp, data, { mode: 0o600, flag: 'wx' },",
+                'fs.rename(tmp, target,', 'fs.unlink(tmp,'];
+            approved.forEach((operation) => {
+                assert.strictEqual(s.split(operation).length, 2, operation);
+                s = s.replace(operation, 'appPrivateSave(');
+            });
+        }
+        return s;
+    };
+    '''+needle,1)
+guard=guard.replace('procs|sample))','procs|sample|cpu-log))').replace("['main.js', 'procs.js', 'sample.js']", "['cpu-log.js', 'main.js', 'procs.js', 'sample.js']")
+test.write_text(guard)
+layout=up/'kit/tools/test_sys_monitor_layout.js'
+layout_src=layout.read_text().replace('a.tab(2)', 'a.tab(3)').replace('a.tab(1)', 'a.tab(2)')
+needle="    await a.tab(2); a.look('processor');"
+assert layout_src.count(needle)==1
+layout.write_text(layout_src.replace(needle, "    await a.tab(1); a.look('CPU Log');\n"+needle))
+
 spec=json.loads((app/'app.json').read_text())
 expected=json.loads((original/'app.json').read_text())
 assert expected['version']==state['upstreamVersion']

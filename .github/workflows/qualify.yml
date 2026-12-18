@@ -1,7 +1,7 @@
 name: M_System candidate qualification
 on:
   push:
-    branches: [main]
+    branches: [main, 'candidate/m-system-cpu-log']
     paths:
       - 'apps/**'
       - 'scripts/**'
@@ -56,6 +56,7 @@ jobs:
           node kit/tools/test_diag_options.js
           node kit/tools/test_sys_monitor.js
           node kit/tools/test_sys_monitor_layout.js
+          node ../scripts/test_cpu_log.js
           node kit/tools/test_monitor_entry.js
           node kit/tools/test_zh.js
           node kit/renderd/test/test_gate_apps.js

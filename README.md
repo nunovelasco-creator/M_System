@@ -66,3 +66,19 @@ Read-only CPU, memory, process and temperature monitoring of the head unit. Requ
 GPL-3.0-or-later; original MIT notices retained in LICENSE.MIT. Original credits: hexlay, cauliflowermossgrape and contributors; MGU Store by Robert Nisipeanu. Not affiliated with BMW AG.
 
 The scheduled qualification checks every 12 hours. Changed upstream code is reported as requiring integration review until the automatic merge and release path is qualified. No proprietary SDK is distributed. Physical MGU validation remains outstanding.
+
+## CPU Log (candidate 1.0.13)
+
+The **CPU Log** tab sits between **Overview** and **Processor**. Start recording
+while parked, return to the BMW menu, and stop after parking. Capture also stops
+automatically after five minutes or at its 8 MiB limit. One local report,
+`cpu-log.jsonl`, replaces the previous saved capture in the app's data directory.
+
+Each sample includes aggregate CPU, per-core busy time, and every readable
+process (PID, Linux task name, and percentage of total capacity across all
+cores). It also includes denied or vanished entries, and the difference between
+busy CPU and measured process CPU. That difference is not itself a process:
+kernel accounting, interrupts, unavailable or short-lived processes and
+sampling skew can contribute. A null value means no comparable reading.
+Foreground/background records the app screen state, not vehicle movement.
+There is no location, command line, network upload, or process control.

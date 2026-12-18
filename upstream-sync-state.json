@@ -3,13 +3,15 @@
   "branch": "main",
   "commit": "145ca1f72b1e3e13ea9b2fb33ab3300700378077",
   "upstreamVersion": "1.0.9",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "status": "candidate-not-qualified",
   "localChanges": [
     "title",
     "screens[0].title",
     "version",
-    "icon.png"
+    "icon.png",
+    "foreground CPU Log tab",
+    "opt-in local CPU capture"
   ],
   "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd"
 }
